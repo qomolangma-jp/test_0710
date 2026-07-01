@@ -1,303 +1,657 @@
 <!DOCTYPE html>
-<html lang="ja" class="scroll-smooth">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>第４９回小松市どんどんまつり</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        darkbase: '#0f172a',
-                        neonorange: '#ff4500',
-                        gold: '#eab308',
-                    },
-                    fontFamily: {
-                        sans: ['Noto Sans JP', 'sans-serif'],
-                        accent: ['Kaisei Opti', 'serif'],
-                        dela: ['Dela Gothic One', 'sans-serif'],
-                    },
-                }
+    <title>第４９回小松市どんどんまつり 公式サイト</title>
+    <style>
+        /* --- 基本リセット & 共通定義 --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #d9383a;      /* 祭りの熱気を表す情熱的な朱赤 */
+            --secondary: #f39c12;    /* あんどんや光の演出をイメージした琥珀ゴールド */
+            --accent: #2c3e50;       /* 全体を引き締める伝統的な藍鉄色 */
+            --bg-light: #fffdf9;     /* 温かみのある和紙調のオフホワイト */
+            --bg-dark: #1a0808;      /* 夜祭りの高揚感を演出する漆黒 */
+            --text-main: #333333;
+            --text-light: #ffffff;
+            --font-serif: 'Noto Serif JP', 'Shippori Mincho', "Yu Mincho", YuMincho, serif;
+            --font-sans: 'Montserrat', 'Noto Sans JP', "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .catchphrase {
+            font-family: var(--font-serif);
+            font-weight: 700;
+        }
+
+        /* --- アニメーション効果 --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Kaisei+Opti:wght@700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(243, 156, 18, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
         }
-        .animate-float {
-            animation: float 3s ease-in-out infinite;
+
+        .animated-item {
+            animation: fadeInUp 1.2s ease forwards;
         }
-        .text-glow {
-            text-shadow: 0 0 12px rgba(255, 69, 0, 0.6), 0 0 24px rgba(234, 179, 8, 0.4);
+
+        .reveal {
+            opacity: 1; /* 標準表示担保 */
         }
-        .bg-gradient-radial {
-            background: radial-gradient(circle at center, rgba(255,69,0,0.15) 0%, rgba(15,23,42,0) 70%);
+
+        /* --- 共通コンテナ --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- セクション共通装飾 --- */
+        section {
+            padding: 90px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* --- ヒーローセクション（ファーストビュー） --- */
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            background: linear-gradient(135deg, rgba(26,8,8,0.45) 0%, rgba(26,8,8,0.85) 100%), 
+                        repeating-linear-gradient(45deg, #220a0a 0px, #220a0a 40px, #1a0808 40px, #1a0808 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+            border-bottom: 8px solid var(--primary);
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(243, 156, 18, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(217, 56, 58, 0.15) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-tag {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            letter-spacing: 2px;
+        }
+
+        .hero-title span {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 10px;
+            letter-spacing: 6px;
+        }
+
+        .catchphrase {
+            font-size: 1.6rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, transparent, rgba(217, 56, 58, 0.4), transparent);
+            padding: 12px 0;
+        }
+
+        .hero-info-box {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 15px 35px;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .hero-info-box strong {
+            color: var(--secondary);
+        }
+
+        .btn-main {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: var(--text-light);
+            padding: 16px 45px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(217, 56, 58, 0.4);
+            animation: pulseGlow 2s infinite;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        /* --- 祭りの特徴セクション --- */
+        .intro {
+            background-color: var(--bg-light);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .intro-text-block h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .intro-text-block p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        /* ダミー画像プレースホルダー */
+        .image-placeholder {
+            background: #e9e4dc;
+            border: 2px dashed #bdc3c7;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            color: #7f8c8d;
+            transition: all 0.3s ease;
+        }
+
+        .intro-img {
+            height: 380px;
+            background: linear-gradient(135deg, #fce4ec 0%, #ffe0b2 100%);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .target-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background: rgba(217, 56, 58, 0.08);
+            border: 1px solid rgba(217, 56, 58, 0.2);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* --- イベントスケジュール・出し物セクション --- */
+        .events {
+            background-color: #fcf8f2;
+            border-top: 1px solid #f0e6d6;
+            border-bottom: 1px solid #f0e6d6;
+        }
+
+        .event-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .event-card {
+            background: var(--text-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .event-img-dummy {
+            height: 220px;
+            font-size: 1.1rem;
+        }
+
+        /* 各出し物の個性に合わせたカラープレースホルダー */
+        .img-andon { background: linear-gradient(135deg, #2c3e50 0%, #fcb045 100%); color: #fff; }
+        .img-kiriko { background: linear-gradient(135deg, #111 0%, var(--primary) 100%); color: #fff; }
+        .img-dance { background: linear-gradient(135deg, #8e44ad 0%, #f39c12 100%); color: #fff; }
+        .img-gourmet { background: linear-gradient(135deg, #d35400 0%, #f1c40f 100%); color: #fff; }
+
+        .event-body {
+            padding: 25px;
+        }
+
+        .event-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--text-light);
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 3px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .event-card h4 {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-family: var(--font-serif);
+        }
+
+        .event-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* --- アクセス・駐車場セクション --- */
+        .access {
+            background: var(--text-light);
+        }
+
+        .access-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+        }
+
+        .info-table-wrapper {
+            background: #fffdf9;
+            border: 1px solid #e9e4dc;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table th, .info-table td {
+            padding: 16px 10px;
+            border-bottom: 1px solid #eedec4;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .info-table th {
+            width: 25%;
+            font-family: var(--font-serif);
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .info-table td {
+            color: #444;
+            font-size: 1rem;
+        }
+
+        .info-table tr:last-child th, .info-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .parking-list {
+            list-style: none;
+            margin-top: 5px;
+        }
+
+        .parking-list li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 4px;
+        }
+
+        .parking-list li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-size: 0.8rem;
+            top: 1px;
+        }
+
+        .access-map-dummy {
+            height: 100%;
+            min-height: 350px;
+            background: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- フッターセクション --- */
+        footer {
+            background-color: var(--bg-dark);
+            color: rgba(255,255,255,0.8);
+            padding: 60px 0 30px 0;
+            border-top: 4px solid var(--secondary);
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+        }
+
+        .footer-left h3 {
+            font-size: 1.6rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .footer-left p {
+            margin-bottom: 8px;
+        }
+
+        .footer-right {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .btn-sub {
+            display: inline-block;
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+            padding: 10px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .btn-sub:hover {
+            background: var(--secondary);
+            color: var(--bg-dark);
+        }
+
+        .footer-tel {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* --- レスポンシブ対応 --- */
+        @media (max-width: 992px) {
+            .hero-title { font-size: 2.8rem; }
+            .catchphrase { font-size: 1.3rem; }
+            .intro-grid, .access-grid { grid-template-columns: 1fr; gap: 30px; }
+            .event-cards { grid-template-columns: 1fr; }
+            .access-map-dummy { height: 300px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+            .footer-right { text-align: center; align-items: center; }
+        }
+
+        @media (max-width: 576px) {
+            section { padding: 60px 0; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-info-box { padding: 12px 20px; font-size: 1rem; }
+            .section-title { font-size: 1.8rem; }
+            .info-table th, .info-table td { display: block; width: 100%; padding: 8px 0; }
+            .info-table th { border-bottom: none; padding-bottom: 2px; }
         }
     </style>
 </head>
-<body class="bg-darkbase text-slate-100 font-sans selection:bg-neonorange selection:text-white overflow-x-hidden">
+<body>
 
-    <header class="fixed top-0 left-0 w-full z-50 bg-darkbase/80 backdrop-blur-md border-b border-white/10 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2 group">
-                <span class="font-dela text-xl sm:text-2xl bg-gradient-to-r from-neonorange to-gold bg-clip-text text-transparent tracking-wider">どんどんまつり</span>
-            </a>
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-widest">
-                <a href="#about" class="hover:text-neonorange transition-colors duration-300">祭りの魅力</a>
-                <a href="#events" class="hover:text-neonorange transition-colors duration-300">イベント</a>
-                <a href="#access" class="hover:text-neonorange transition-colors duration-300">開催概要・アクセス</a>
-            </nav>
-            <a href="#access" class="relative group overflow-hidden rounded-full p-[2px] focus:outline-none">
-                <span class="absolute inset-0 bg-gradient-to-r from-neonorange to-gold rounded-full"></span>
-                <span class="relative block px-5 py-2 rounded-full bg-darkbase text-xs sm:text-sm font-bold tracking-widest transition-colors duration-300 group-hover:bg-transparent">
-                    アクセス情報
-                </span>
-            </a>
+    <header class="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-content animated-item">
+            <p class="hero-tag">小松市の秋を彩る一大イベント</p>
+            <h1 class="hero-title">
+                <span>第４９回</span>
+                小松市どんどんまつり
+            </h1>
+            <p class="catchphrase">小松の秋を彩る、熱気と光のサマー＆オータムカーニバル！</p>
+            <div class="hero-info-box">
+                開催日：<strong>2025年10月11日(土)・12日(日)</strong>［入場無料］
+            </div>
+            <div>
+                <a href="#events" class="btn-main">イベント内容を見る</a>
+            </div>
         </div>
     </header>
 
-    <section class="relative h-screen flex items-center justify-center overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1542640244-7e672d6cef21?auto=format&fit=crop&w=1920&q=80" alt="日本の祭り 夜景" class="w-full h-full object-cover object-center scale-105 animate-[pulse_8s_ease-in-out_infinite] brightness-[0.35]">
-            <div class="absolute inset-0 bg-gradient-to-t from-darkbase via-darkbase/40 to-transparent"></div>
-        </div>
-
-        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center mt-12">
-            <p class="font-accent text-neonorange text-lg sm:text-2xl tracking-widest mb-4 opacity-0 animate-[fadeIn_1s_ease-out_0.3s_forwards] text-glow">
-                第４９回小松市どんどんまつり
-            </p>
-            <h1 class="font-dela text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-wider leading-tight mb-8 opacity-0 animate-[fadeIn_1s_ease-out_0.6s_forwards]">
-                熱気と光の<br class="sm:hidden"><span class="bg-gradient-to-r from-neonorange via-gold to-neonorange bg-clip-text text-transparent">カーニバル</span>
-            </h1>
-            <p class="text-slate-300 text-sm sm:text-xl tracking-[0.2em] max-w-3xl mx-auto mb-12 font-light leading-relaxed opacity-0 animate-[fadeIn_1s_ease-out_0.9s_forwards]">
-                小松の秋を彩る、熱気と光のサマー＆オータムカーニバル！<br>
-                家族連れ、美味しいもの好き、地元の熱気を感じたいすべての人へ。
-            </p>
-            <div class="opacity-0 animate-[fadeIn_1s_ease-out_1.2s_forwards] flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <div class="bg-white/5 border border-white/10 backdrop-blur-sm px-6 py-3 rounded-xl text-left">
-                    <span class="text-xs text-gold uppercase tracking-widest block mb-1">開催日時</span>
-                    <span class="text-sm sm:text-base font-bold tracking-wider text-slate-100">2025年 10.11<span class="text-xs px-1 text-neonorange">土</span> - 10.12<span class="text-xs px-1 text-blue-400">日</span></span>
-                </div>
-                <div class="bg-white/5 border border-white/10 backdrop-blur-sm px-6 py-3 rounded-xl text-left">
-                    <span class="text-xs text-gold uppercase tracking-widest block mb-1">開催場所</span>
-                    <span class="text-sm sm:text-base font-bold tracking-wider text-slate-100">JR小松駅周辺</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 text-center animate-float">
-            <a href="#about" class="text-xs tracking-[0.3em] uppercase text-slate-400 hover:text-neonorange transition-colors">
-                Scroll Down<br>
-                <i class="fa-solid fa-chevron-down mt-2 text-gold"></i>
-            </a>
-        </div>
-    </section>
-
-    <section id="about" class="relative py-24 sm:py-32 overflow-hidden">
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-radial pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-20">
-                <span class="text-neonorange font-dela text-sm tracking-widest block mb-2">ABOUT</span>
-                <h2 class="font-accent text-3xl sm:text-5xl text-white tracking-wide">歴史と進化が織りなす熱量</h2>
-                <div class="w-12 h-1 bg-gradient-to-r from-neonorange to-gold mx-auto mt-4"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-6 text-slate-300 text-base sm:text-lg leading-relaxed font-light">
-                    <p class="text-white font-medium text-xl sm:text-2xl font-accent">
-                        49回目を迎える小松市の秋を代表する一大イベント。
-                    </p>
-                    <p>
-                        市民が一体となって盛り上がる「どんどん小松輪踊り」をはじめ、近年では幻想的な光の演出や、新星ダンスコンテスト、そして被災地復興支援を兼ねた伝統芸能の運行など、時代に合わせて進化し続けている地域密着型のお祭りです。
-                    </p>
-                    <p>
-                        伝統が持つ確かな熱量と、現代的なカルチャーが融合する特別な2日間を、ぜひ全身で体感してください。
-                    </p>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="space-y-4">
-                        <div class="overflow-hidden rounded-2xl border border-white/10 group">
-                            <img src="https://images.unsplash.com/photo-1576085898323-2183fa9bc340?auto=format&fit=crop&w=600&q=80" alt="和太鼓 演奏" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110">
-                        </div>
-                        <div class="overflow-hidden rounded-2xl border border-white/10 group">
-                            <img src="https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?auto=format&fit=crop&w=600&q=80" alt="日本の提灯 夜祭り" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
-                        </div>
+    <section class="intro reveal" id="about">
+        <div class="container">
+            <h2 class="section-title">祭りの特徴</h2>
+            <div class="intro-grid">
+                <div class="intro-text-block">
+                    <h3>時代に合わせて進化し続ける<br>地域密着型のお祭り</h3>
+                    <p>49回目を迎える小松市の秋を代表する一大イベント。市民が一体となって盛り上がる「どんどん小松輪踊り」をはじめ、近年では光の演出や新たなダンスコンテスト、被災地復興支援を兼ねた伝統芸能の運行など、伝統を守りながらも常に新しさを取り入れた熱気溢れる2日間をお届けします。</p>
+                    <div class="target-tags">
+                        <span class="tag"># 家族連れ歓迎</span>
+                        <span class="tag"># 地元グルメ</span>
+                        <span class="tag"># ダンス・伝統芸能</span>
+                        <span class="tag"># 熱気と光の演出</span>
                     </div>
-                    <div class="space-y-4 pt-8">
-                        <div class="overflow-hidden rounded-2xl border border-white/10 group">
-                            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80" alt="ダンス ステージ イベント" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
-                        </div>
-                        <div class="overflow-hidden rounded-2xl border border-white/10 group">
-                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="祭り 屋台 グルメ" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110">
-                        </div>
-                    </div>
+                </div>
+                <div class="image-placeholder intro-img">
+                    【ここに祭りのメイン熱気あふれる風景画像】<br>
+                    （サイズ目安：550px × 380px）
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="events" class="py-24 sm:py-32 bg-slate-900/50 border-y border-white/5 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-20">
-                <span class="text-gold font-dela text-sm tracking-widest block mb-2">HIGHLIGHTS</span>
-                <h2 class="font-accent text-3xl sm:text-5xl text-white tracking-wide">注目の出し物・イベント</h2>
-                <div class="w-12 h-1 bg-gradient-to-r from-gold to-neonorange mx-auto mt-4"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="group bg-darkbase border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-neonorange/50 hover:shadow-[0_10px_30px_rgba(255,69,0,0.1)]">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80" alt="あんどん小径" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-darkbase to-transparent"></div>
+    <section class="events reveal" id="events">
+        <div class="container">
+            <h2 class="section-title">主な出し物・イベント内容</h2>
+            <div class="event-cards">
+                
+                <div class="event-card">
+                    <div class="image-placeholder event-img-dummy img-andon">
+                        【ここに あんどん小径・大型あんどん展示 の画像】
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-accent text-xl text-white mb-3 group-hover:text-neonorange transition-colors">あんどん小径・大型あんどん展示</h3>
-                        <p class="text-sm text-slate-400 font-light leading-relaxed">
-                            市内小学生のメッセージが書かれた約300個の小型あんどん等が「れんが花道通り」を幻想的に彩ります。
-                        </p>
+                    <div class="event-body">
+                        <span class="event-badge">光の演出</span>
+                        <h4>あんどん小径・大型あんどん展示</h4>
+                        <p>市内小学生の温かいメッセージが書かれた約300個の小型あんどん等が「れんが花道通り」を幻想的に彩ります。夜を優しく照らす美しい光の空間をお楽しみください。</p>
                     </div>
                 </div>
 
-                <div class="group bg-darkbase border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-gold/50 hover:shadow-[0_10px_30px_rgba(234,179,8,0.1)]">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" alt="輪島キリコ" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-darkbase to-transparent"></div>
+                <div class="event-card">
+                    <div class="image-placeholder event-img-dummy img-kiriko">
+                        【ここに 輪島キリコの展示・運行 の画像】
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-accent text-xl text-white mb-3 group-hover:text-gold transition-colors">輪島キリコの展示・運行</h3>
-                        <p class="text-sm text-slate-400 font-light leading-relaxed">
-                            能登の熱気を感じる大迫力のキリコが会場を練り歩き、被災地復興への祈りと元気を届けます。
-                        </p>
+                    <div class="event-body">
+                        <span class="event-badge">伝統芸能・復興支援</span>
+                        <h4>輪島キリコの展示・運行</h4>
+                        <p>能登の熱気と魂を感じる大迫力のキリコが会場に登場し、力強く練り歩きます。被災地復興支援の願いを込めた、エネルギーに満ちた特別な運行です。</p>
                     </div>
                 </div>
 
-                <div class="group bg-darkbase border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-neonorange/50 hover:shadow-[0_10px_30px_rgba(255,69,0,0.1)]">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80" alt="ダンスコンテスト" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-darkbase to-transparent"></div>
+                <div class="event-card">
+                    <div class="image-placeholder event-img-dummy img-dance">
+                        【ここに ダンスコンテスト＆ステージ の画像】
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-accent text-xl text-white mb-3 group-hover:text-neonorange transition-colors">ダンスコンテスト＆ステージ</h3>
-                        <p class="text-sm text-slate-400 font-light leading-relaxed">
-                            エネルギッシュなダンスチームが全国から集結する新企画。多彩なステージパフォーマンスが会場を沸かせます。
-                        </p>
+                    <div class="event-body">
+                        <span class="event-badge">パフォーマンス</span>
+                        <h4>ダンスコンテスト＆ステージパフォーマンス</h4>
+                        <p>エネルギッシュなダンスチームが全国から集結する新企画！多種多様で洗練されたステージパフォーマンスが、お祭りをさらにヒートアップさせます。</p>
                     </div>
                 </div>
 
-                <div class="group bg-darkbase border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:border-gold/50 hover:shadow-[0_10px_30px_rgba(234,179,8,0.1)]">
-                    <div class="h-48 overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="グルメブース" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-t from-darkbase to-transparent"></div>
+                <div class="event-card">
+                    <div class="image-placeholder event-img-dummy img-gourmet">
+                        【ここに グルメブース の画像】
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-accent text-xl text-white mb-3 group-hover:text-gold transition-colors">小松YEGグルメブース</h3>
-                        <p class="text-sm text-slate-400 font-light leading-relaxed">
-                            小松の食材をふんだんに使った名物「こまつピザ」など、美味しい地元グルメが勢ぞろいするグルメ横丁。
-                        </p>
+                    <div class="event-body">
+                        <span class="event-badge">地元グルメ</span>
+                        <h4>小松YEGグルメブース（グルメ横丁）</h4>
+                        <p>美味しいもの好き必見！小松の新鮮な食材をふんだんに使った名物「こまつピザ」など、ここでしか味わえない絶品地元グルメがフードエリアに大集合します。</p>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <section id="access" class="py-24 sm:py-32 relative overflow-hidden">
-        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-radial pointer-events-none"></div>
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-20">
-                <span class="text-neonorange font-dela text-sm tracking-widest block mb-2">INFORMATION</span>
-                <h2 class="font-accent text-3xl sm:text-5xl text-white tracking-wide">開催概要・アクセス</h2>
-                <div class="w-12 h-1 bg-gradient-to-r from-neonorange to-gold mx-auto mt-4"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-                <div class="lg:col-span-2 bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-6 sm:p-8">
-                    <h3 class="text-xl font-accent text-gold mb-6 flex items-center gap-2">
-                        <i class="fa-solid fa-info-circle text-neonorange"></i> 開催要項
-                    </h3>
-                    <div class="divide-y divide-white/10 text-sm sm:text-base">
-                        <div class="py-4 grid grid-cols-3 gap-4">
-                            <span class="text-slate-400 font-medium">祭り名</span>
-                            <span class="text-white col-span-2 font-bold">第４９回小松市どんどんまつり</span>
-                        </div>
-                        <div class="py-4 grid grid-cols-3 gap-4">
-                            <span class="text-slate-400 font-medium">開催日時</span>
-                            <span class="text-white col-span-2">令和7年（2025年）<br>10月11日（土）～ 10月12日（日）</span>
-                        </div>
-                        <div class="py-4 grid grid-cols-3 gap-4">
-                            <span class="text-slate-400 font-medium">開催場所</span>
-                            <span class="text-white col-span-2">小松駅周辺<br><span class="text-xs text-slate-400">（駅前れんが花道通り、小松駅前市民公園 など）</span></span>
-                        </div>
-                        <div class="py-4 grid grid-cols-3 gap-4">
-                            <span class="text-slate-400 font-medium">料金・条件</span>
-                            <span class="text-white col-span-2">入場無料<br><span class="text-xs text-slate-400">※飲食ブースや一部イベントでの購入・参加は有料</span></span>
-                        </div>
-                        <div class="py-4 grid grid-cols-3 gap-4">
-                            <span class="text-slate-400 font-medium">主催・問合せ</span>
-                            <span class="text-white col-span-2">
-                                小松市どんどんまつり実行委員会（小松商工会議所内）<br>
-                                <a href="tel:0761213121" class="text-neonorange hover:underline font-bold"><i class="fa-solid fa-phone text-xs"></i> 0761-21-3121</a>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-xl font-accent text-gold mb-6 flex items-center gap-2">
-                            <i class="fa-solid fa-location-dot text-neonorange"></i> アクセス・駐車場
-                        </h3>
-                        <div class="space-y-6 text-sm">
-                            <div>
-                                <h4 class="text-white font-bold mb-2 flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-neonorange"></span>電車でお越しの方
-                                </h4>
-                                <p class="text-slate-300 pl-3">JR小松駅から徒歩すぐ</p>
-                            </div>
-                            <div>
-                                <h4 class="text-white font-bold mb-2 flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>お車でお越しの方（臨時無料駐車場）
-                                </h4>
-                                <ul class="text-slate-300 pl-3 list-disc list-inside space-y-1">
+    <section class="access reveal" id="access">
+        <div class="container">
+            <h2 class="section-title">開催場所 ・ アクセス</h2>
+            <div class="access-grid">
+                <div class="info-table-wrapper">
+                    <table class="info-table">
+                        <tr>
+                            <th>開催日時</th>
+                            <td>令和7年（2025年）10月11日（土）〜10月12日（日）<br>［2日間開催・入場無料］</td>
+                        </tr>
+                        <tr>
+                            <th>開催場所</th>
+                            <td>小松駅周辺<br>（駅前れんが花道通り、小松駅前市民公園 など）</td>
+                        </tr>
+                        <tr>
+                            <th>アクセス</th>
+                            <td>JR小松駅から徒歩すぐ</td>
+                        </tr>
+                        <tr>
+                            <th>駐車場</th>
+                            <td>
+                                <strong>臨時無料駐車場あり</strong>
+                                <p style="font-size:0.9rem; color:#666; margin-bottom:8px;">
+                                    【利用時間】11日 9:00〜21:00 / 12日 9:00〜18:00
+                                </p>
+                                <ul class="parking-list">
                                     <li>コマツウェイ総合研修センタ北側用地（こまつの杜北側）</li>
                                     <li>小松商工会議所駐車場</li>
-                                    <li>小松市役所駐車場 など</li>
+                                    <li>小松市役所駐車場 ほか</li>
                                 </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-white/10 text-xs text-slate-400">
-                        <p class="font-bold text-slate-200 mb-1"><i class="fa-solid fa-clock"></i> 駐車場利用時間</p>
-                        <p>11日：9:00 〜 21:00</p>
-                        <p>12日：9:00 〜 18:00</p>
-                    </div>
+                            </td>
+                        </tr>
+                    </table>
                 </div>
-            </div>
-
-            <div class="text-center">
-                <a href="https://www.komatsu-dondon.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-neonorange to-gold text-white font-bold tracking-widest rounded-full shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,69,0,0.4)]">
-                    <i class="fa-solid fa-globe"></i> 公式WEBサイトを見る
-                </a>
+                <div class="image-placeholder access-map-dummy">
+                    【ここに周辺アクセス・駐車場マップ画像】<br>
+                    （駅周辺・各駐車場へのルート案内）
+                </div>
             </div>
         </div>
     </section>
 
-    <footer class="bg-slate-950 border-t border-white/10 py-12 text-center text-sm text-slate-500 tracking-wider">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div class="flex justify-center gap-6 text-xl text-slate-400">
-                <a href="#" class="hover:text-neonorange transition-colors"><i class="fa-brands fa-twitter"></i></a>
-                <a href="#" class="hover:text-neonorange transition-colors"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" class="hover:text-neonorange transition-colors"><i class="fa-brands fa-facebook"></i></a>
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-left">
+                    <h3>第４９回小松市どんどんまつり</h3>
+                    <p>主催：小松市どんどんまつり実行委員会（小松商工会議所内）</p>
+                    <p class="footer-tel">TEL：0761-21-3121</p>
+                </div>
+                <div class="footer-right">
+                    <a href="https://www.komatsu-dondon.com/" target="_blank" class="btn-sub">公式WEBサイトを開く</a>
+                    <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5);">※飲食ブースや一部イベントでの購入・参加は有料となります。</p>
+                </div>
             </div>
-            <p class="text-xs">&copy; 2025 小松市どんどんまつり実行委員会. All Rights Reserved.</p>
+            <div class="copyright">
+                &copy; 2025 小松市どんどんまつり実行委員会. All Rights Reserved.
+            </div>
         </div>
     </footer>
 
